@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@import '@fontsource/quicksand/500.css';
+@import '@fontsource/quicksand/600.css';
+@import '@fontsource/quicksand/700.css';
+@import '@fontsource-variable/nunito';
+
+/* Cores vêm das Configurações da loja (padrão: paleta do logotipo) */
+:root {
+  --c-primary: #d9737b;
+  --c-rose: #efa8ac;
+  --c-blush: #efc4c6;
+  --c-mint: #aed7c7;
+  --c-mint-dark: #5e9e8a;
+  --c-lilac: #d9cdeb;
+  --c-gold: #c4a464;
+  --c-bg: #fffcfa;
+}
+
+@theme inline {
+  --color-brand: var(--c-primary);
+  --color-rose: var(--c-rose);
+  --color-blush: var(--c-blush);
+  --color-mint: var(--c-mint);
+  --color-mint-dark: var(--c-mint-dark);
+  --color-lilac: var(--c-lilac);
+  --color-gold: var(--c-gold);
+  --color-cream: var(--c-bg);
+}
+@theme {
+  --color-ink: #4a3b40;
+  --color-muted: #8a7a7f;
+  --color-line: #f1e3e2;
+  --color-petal: #fdf1f1;
+  --font-sans: 'Nunito Variable', 'Nunito', system-ui, sans-serif;
+  --font-display: 'Quicksand', 'Nunito Variable', system-ui, sans-serif;
+  --shadow-soft: 0 4px 18px rgb(185 120 125 / 0.1);
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  --animate-shimmer: shimmer 1.3s linear infinite;
+  @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { @apply bg-cream font-sans text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display font-bold tracking-tight; text-wrap: balance; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--c-primary) 55%, white); outline-offset: 2px; border-radius: 10px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+/* Componentes (classes próprias) */
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold transition active:scale-[.98] disabled:opacity-60; }
+@utility btn-primary { @apply btn bg-brand text-white shadow-[0_6px_18px_-6px_var(--c-primary)] hover:brightness-105; }
+@utility btn-outline { @apply btn border-2 border-brand bg-white text-brand hover:bg-petal; }
+@utility btn-ghost { @apply btn bg-petal text-ink hover:bg-blush/50; }
+@utility btn-mint { @apply btn bg-mint-dark text-white hover:brightness-105; }
+@utility btn-sm { @apply min-h-10 px-4 text-sm; }
+@utility card { @apply rounded-3xl bg-white shadow-soft; }
+@utility chip { @apply inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line bg-white px-4 text-sm font-bold text-ink transition hover:border-rose; }
+@utility chip-on { @apply border-brand bg-petal text-brand; }
+@utility input { @apply min-h-12 w-full rounded-2xl border-2 border-line bg-white px-4 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-rose; }
+@utility label { @apply mb-1 block text-sm font-bold text-muted; }
+@utility skeleton { @apply animate-shimmer rounded-2xl bg-[linear-gradient(90deg,#f8ecec_25%,#fdf6f6_50%,#f8ecec_75%)] bg-[length:200%_100%]; }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Impressão do pedido (painel) */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-area { box-shadow: none !important; }
+}
